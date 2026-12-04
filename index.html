@@ -4,82 +4,83 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#090d1a" />
-    <meta name="description" content="颜色陷阱：30秒内判断文字的实际颜色。" />
-    <title>颜色陷阱 · Color Trap</title>
+    <meta id="page-description" name="description" content="颜色陷阱：30秒内判断文字的实际颜色。" />
+    <title id="page-title">颜色陷阱 · Color Trap</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main class="game-shell" aria-live="polite">
+      <button id="language-toggle" class="language-toggle" type="button" aria-label="切换语言">EN</button>
       <div class="ambient ambient-one" aria-hidden="true"></div>
       <div class="ambient ambient-two" aria-hidden="true"></div>
 
       <section id="start-screen" class="screen screen-start">
         <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-        <p class="eyebrow">COLOR TRAP · 反应挑战</p>
-        <h1>颜色<span>陷阱</span></h1>
-        <p class="lead">看字的颜色，不要读字的内容。</p>
+        <p class="eyebrow" data-i18n="brandEyebrow">COLOR TRAP · 反应挑战</p>
+        <h1><span data-i18n="brandColor">颜色</span><span data-i18n="brandTrap">陷阱</span></h1>
+        <p class="lead" data-i18n="lead">看字的颜色，不要读字的内容。</p>
 
         <div class="rules-card">
-          <div class="card-heading"><span class="status-dot"></span>挑战规则</div>
+          <div class="card-heading"><span class="status-dot"></span><span data-i18n="rules.title">挑战规则</span></div>
           <ul>
-            <li><span>01</span> 判断中央文字的<strong>实际颜色</strong>，而不是它写的颜色。</li>
-            <li><span>02</span> 30 秒内尽可能答对更多题，答对会延续连击。</li>
-            <li><span>03</span> 点击颜色按钮，或使用键盘数字键 <strong>1—5</strong>。</li>
+            <li><span>01</span><span data-i18n-html="rules.item1">判断中央文字的<strong>实际颜色</strong>，而不是它写的颜色。</span></li>
+            <li><span>02</span><span data-i18n="rules.item2">30 秒内尽可能答对更多题，答对会延续连击。</span></li>
+            <li><span>03</span><span data-i18n-html="rules.item3">点击颜色按钮，或使用键盘数字键 <strong>1—5</strong>。</span></li>
           </ul>
         </div>
 
         <button id="start-button" class="primary-button" type="button">
-          <span>开始挑战</span><span class="button-arrow" aria-hidden="true">↗</span>
+          <span data-i18n="start">开始挑战</span><span class="button-arrow" aria-hidden="true">↗</span>
         </button>
-        <p class="best-line">历史最高分 <strong id="start-best">0</strong></p>
-        <p class="disclaimer">这是一款反应小游戏，成绩不代表科学的智力或心理测评。</p>
+        <p class="best-line"><span data-i18n="bestScore">历史最高分</span> <strong id="start-best">0</strong></p>
+        <p class="disclaimer" data-i18n="disclaimer">这是一款反应小游戏，成绩不代表科学的智力或心理测评。</p>
       </section>
 
       <section id="game-screen" class="screen screen-game" hidden>
         <header class="game-header">
-          <div class="mini-brand"><span class="brand-pulse"></span>颜色陷阱</div>
-          <div class="timer-wrap" aria-label="剩余时间">
-            <span class="timer-label">剩余时间</span>
-            <strong id="timer">30.0</strong><span class="timer-unit">秒</span>
+          <div class="mini-brand"><span class="brand-pulse"></span><span data-i18n="brandName">颜色陷阱</span></div>
+          <div class="timer-wrap" aria-label="剩余时间" data-i18n-aria="timeLeft">
+            <span class="timer-label" data-i18n="timeLeft">剩余时间</span>
+            <strong id="timer">30.0</strong><span class="timer-unit" data-i18n="seconds">秒</span>
           </div>
-          <div class="score-block"><span>得分</span><strong id="score">0</strong></div>
+          <div class="score-block"><span data-i18n="score">得分</span><strong id="score">0</strong></div>
         </header>
 
-        <div class="progress-track" role="progressbar" aria-label="游戏进度" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30">
+        <div class="progress-track" role="progressbar" aria-label="游戏进度" data-i18n-aria="progress" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30">
           <div id="progress-bar" class="progress-bar"></div>
         </div>
 
-        <div class="round-meta"><span id="question-count">第 1 题</span><span class="streak-pill">连击 <strong id="streak">0</strong></span></div>
+        <div class="round-meta"><span id="question-count">第 1 题</span><span class="streak-pill"><span data-i18n="streak">连击</span> <strong id="streak">0</strong></span></div>
         <div class="prompt-area">
-          <p class="prompt-label">请选择文字的实际颜色</p>
-          <div id="color-word" class="color-word" aria-label="颜色题目"></div>
+          <p class="prompt-label" data-i18n="prompt">请选择文字的实际颜色</p>
+          <div id="color-word" class="color-word" aria-label="颜色题目" data-i18n-aria="colorPrompt"></div>
           <div id="feedback" class="feedback" aria-live="assertive"></div>
         </div>
 
-        <div id="color-buttons" class="color-buttons" aria-label="颜色选择">
-          <button class="color-button" type="button" data-color="red"><span class="color-swatch"></span><span>红色</span><kbd>1</kbd></button>
-          <button class="color-button" type="button" data-color="blue"><span class="color-swatch"></span><span>蓝色</span><kbd>2</kbd></button>
-          <button class="color-button" type="button" data-color="green"><span class="color-swatch"></span><span>绿色</span><kbd>3</kbd></button>
-          <button class="color-button" type="button" data-color="yellow"><span class="color-swatch"></span><span>黄色</span><kbd>4</kbd></button>
-          <button class="color-button" type="button" data-color="purple"><span class="color-swatch"></span><span>紫色</span><kbd>5</kbd></button>
+        <div id="color-buttons" class="color-buttons" aria-label="颜色选择" data-i18n-aria="colorChoices">
+          <button class="color-button" type="button" data-color="red"><span class="color-swatch"></span><span data-color-label="red">红色</span><kbd>1</kbd></button>
+          <button class="color-button" type="button" data-color="blue"><span class="color-swatch"></span><span data-color-label="blue">蓝色</span><kbd>2</kbd></button>
+          <button class="color-button" type="button" data-color="green"><span class="color-swatch"></span><span data-color-label="green">绿色</span><kbd>3</kbd></button>
+          <button class="color-button" type="button" data-color="yellow"><span class="color-swatch"></span><span data-color-label="yellow">黄色</span><kbd>4</kbd></button>
+          <button class="color-button" type="button" data-color="purple"><span class="color-swatch"></span><span data-color-label="purple">紫色</span><kbd>5</kbd></button>
         </div>
-        <p class="game-tip">快速作答，保持专注 <span>·</span> 每题只有一次机会</p>
+        <p class="game-tip"><span data-i18n="tip">快速作答，保持专注</span> <span>·</span> <span data-i18n="oneChance">每题只有一次机会</span></p>
       </section>
 
       <section id="result-screen" class="screen screen-result" hidden>
         <div class="result-icon" aria-hidden="true">✦</div>
-        <p class="eyebrow">挑战完成</p>
-        <h2>漂亮，<span>反应不错。</span></h2>
-        <p class="result-summary">本局表现已经记录，继续挑战看看能否突破自己。</p>
-        <div class="result-score"><span>本局得分</span><strong id="result-score">0</strong></div>
+        <p class="eyebrow" data-i18n="result.eyebrow">挑战完成</p>
+        <h2><span data-i18n="result.titleLead">漂亮，</span><span data-i18n="result.titleAccent">反应不错。</span></h2>
+        <p class="result-summary" data-i18n="result.summary">本局表现已经记录，继续挑战看看能否突破自己。</p>
+        <div class="result-score"><span data-i18n="result.score">本局得分</span><strong id="result-score">0</strong></div>
         <div class="result-grid">
-          <div><span>正确率</span><strong id="result-accuracy">0%</strong></div>
-          <div><span>最高分</span><strong id="result-best">0</strong></div>
-          <div><span>最高连击</span><strong id="result-streak">0</strong></div>
+          <div><span data-i18n="result.accuracy">正确率</span><strong id="result-accuracy">0%</strong></div>
+          <div><span data-i18n="result.best">最高分</span><strong id="result-best">0</strong></div>
+          <div><span data-i18n="result.bestStreak">最高连击</span><strong id="result-streak">0</strong></div>
         </div>
         <div class="result-actions">
-          <button id="restart-button" class="primary-button" type="button"><span>再玩一次</span><span class="button-arrow" aria-hidden="true">↗</span></button>
-          <button id="share-button" class="secondary-button" type="button"><span>分享成绩</span><span aria-hidden="true">⌁</span></button>
+          <button id="restart-button" class="primary-button" type="button"><span data-i18n="restart">再玩一次</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+          <button id="share-button" class="secondary-button" type="button"><span data-i18n="share">分享成绩</span><span aria-hidden="true">⌁</span></button>
         </div>
         <p id="share-status" class="share-status" role="status"></p>
       </section>
